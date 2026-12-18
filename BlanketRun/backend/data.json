@@ -1,0 +1,54 @@
+{
+    "donations": [
+        {
+            "id": "d1",
+            "item": "Blankets",
+            "quantity": 55,
+            "available": 40
+        },
+        {
+            "id": "d2",
+            "item": "Jackets",
+            "quantity": 30,
+            "available": 30
+        },
+        {
+            "id": "d3",
+            "item": "Winter Kits",
+            "quantity": 20,
+            "available": 20
+        }
+    ],
+    "requests": [
+        {
+            "id": "r1",
+            "shelter": "Hope Shelter",
+            "item": "Blankets",
+            "quantity": 15,
+            "status": "Reserved"
+        },
+        {
+            "id": "r2",
+            "shelter": "Care Foundation",
+            "item": "Jackets",
+            "quantity": 10,
+            "status": "Open"
+        },
+        {
+            "id": "r3",
+            "shelter": "Helping Hands",
+            "item": "Winter Kits",
+            "quantity": 5,
+            "status": "Open"
+        }
+    ],
+    "deliveries": [
+        {
+            "id": "d794e401-7693-4980-9650-2dc1a297674f",
+            "shelter": "Hope Shelter",
+            "item": "Blankets",
+            "quantity": 15,
+            "status": "Reserved"
+        }
+    ]
+}

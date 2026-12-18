@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlanketRun | Winter Relief Network</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">❄</span>
+            <div>
+                <h2>BlanketRun</h2>
+                <small>WINTER RELIEF NETWORK</small>
+            </div>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav>
+            <a class="nav-item active" href="#dashboard">▦ Dashboard</a>
+            <a class="nav-item" href="#donations">♧ Donations</a>
+            <a class="nav-item" href="#requests">♡ Shelter Requests</a>
+            <a class="nav-item" href="#deliveries">⇢ Deliveries</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <span>💙</span>
+                <h3>Every donation matters.</h3>
+                <p>Helping warmth reach those who need it.</p>
+            </div>
+            <small>BlanketRun © 2026</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">WINTER RELIEF MANAGEMENT</p>
+                <h1>Dashboard</h1>
+            </div>
+            <div class="profile">
+                <div class="avatar">V</div>
+                <div>
+                    <strong>Volunteer</strong>
+                    <small>Community coordinator</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <span class="welcome-tag">❄ WINTER HACKS 2026</span>
+                <h2>Let's spread some warmth.</h2>
+                <p>Manage donations, fulfil shelter requests and track your community impact.</p>
+            </div>
+            <div class="welcome-icon">🧣</div>
+        </section>
+
+        <section id="dashboard">
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Here's what's happening in your relief network.</p>
+                </div>
+                <span class="live-status">● LIVE DASHBOARD</span>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-icon blue">📦</div>
+                    <p>Total Donations</p>
+                    <h2 id="totalDonations">0</h2>
+                    <small>Items registered</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Available Stock</p>
+                    <h2 id="availableStock">0</h2>
+                    <small>Items ready for allocation</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">♡</div>
+                    <p>Open Requests</p>
+                    <h2 id="openRequests">0</h2>
+                    <small>Shelters waiting for help</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">🚚</div>
+                    <p>Deliveries</p>
+                    <h2 id="deliveriesCount">0</h2>
+                    <small>Successful deliveries</small>
+                </article>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel" id="donations">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Donation Inventory</h2>
+                        <p>Manage available winter essentials.</p>
+                    </div>
+                    <button class="primary-btn" id="addDonationBtn">+ Add Donation</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ITEM</th>
+                                <th>QUANTITY</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donationTable">
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+
+            <article class="panel" id="requests">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Shelter Requests</h2>
+                        <p>Requests awaiting fulfilment.</p>
+                    </div>
+                </div>
+                <div id="requestList" class="request-list"></div>
+                <button class="secondary-btn" id="addRequestBtn">+ Add Shelter Request</button>
+            </article>
+        </section>
+
+        <section class="panel delivery-panel" id="deliveries">
+            <div class="panel-heading">
+                <div>
+                    <h2>Recent Deliveries</h2>
+                    <p>Track the progress of winter relief.</p>
+                </div>
+            </div>
+            <div id="deliveryList" class="delivery-list"></div>
+        </section>
+
+        <footer>
+            Built with care for communities this winter. <span>❄ BlanketRun</span>
+        </footer>
+    </main>
+</div>
+
+<div class="modal hidden" id="donationModal">
+    <form class="modal-card" id="donationForm">
+        <h2>Add Donation</h2>
+        <label>Item type</label>
+        <select id="donationItem">
+            <option value="Blankets">Blankets</option>
+            <option value="Jackets">Jackets</option>
+            <option value="Winter Kits">Winter Kits</option>
+        </select>
+        <label>Quantity</label>
+        <input type="number" id="donationQuantity" min="1" required>
+        <div class="modal-actions">
+            <button type="button" class="secondary-btn" id="closeDonation">Cancel</button>
+            <button type="submit" class="primary-btn">Save Donation</button>
+        </div>
+    </form>
+</div>
+
+<div class="modal hidden" id="requestModal">
+    <form class="modal-card" id="requestForm">
+        <h2>New Shelter Request</h2>
+        <label>Shelter name</label>
+        <input type="text" id="shelterName" required>
+        <label>Item required</label>
+        <select id="requestItem">
+            <option value="Blankets">Blankets</option>
+            <option value="Jackets">Jackets</option>
+            <option value="Winter Kits">Winter Kits</option>
+        </select>
+        <label>Quantity needed</label>
+        <input type="number" id="requestQuantity" min="1" required>
+        <div class="modal-actions">
+            <button type="button" class="secondary-btn" id="closeRequest">Cancel</button>
+            <button type="submit" class="primary-btn">Submit Request</button>
+        </div>
+    </form>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
