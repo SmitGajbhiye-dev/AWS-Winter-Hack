@@ -1,5 +1,5 @@
 
-const API_BASE = "http://127.0.0.1:5000/api";
+const API_BASE = "https://d6ve7f3j5p76nfu5z6ld3uygsq0ilnnm.lambda-url.ap-southeast-2.on.aws/api";
 
 let data = {
     donations: [],
