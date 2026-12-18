@@ -68,7 +68,9 @@ This helps maintain consistent inventory during reservation operations.
 
 ## 📸 Screenshots
 
-Project screenshots will be added here.
+### BlanketRun — Dashboard
+
+![BlanketRun Dashboard](Home_Page.png)
 
 ## 🎯 Hackathon
 
